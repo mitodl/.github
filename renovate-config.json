@@ -127,6 +127,7 @@
         "ol-agent-kit",
         "ol-concourse",
         "ol-llm",
+        "ol-notebook",
         "ol-openedx-ai-static-translations",
         "ol-openedx-auto-select-language",
         "ol-openedx-canvas-integration",
