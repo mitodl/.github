@@ -190,6 +190,13 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
+      "description": "A lock file maintenance update has no release date, so timestamp-required (the default) leaves its renovate/stability-days check pending forever, which every lock file PR we checked showed. The check never held back the lock file's contents; where a repo sets one, the package manager's own cooldown (uv exclude-newer, Yarn npmMinimalAgeGate) does that.",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
       "description": "Our own images skip the release-age wait: we build them, and the mitodl Docker Hub namespace only our org can push to.",
       "matchDatasources": [
         "docker"
