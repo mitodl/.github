@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Preset for the Secure SDLC pilot repos (https://github.com/mitodl/hq/issues/14922): the shared preset, plus which Renovate PRs merge on their own once their checks pass.",
+    "Phase A (https://github.com/mitodl/hq/issues/14862): only security fixes and lock file refreshes. Nothing merges on its own until renovate-approve gives the approval main requires."
+  ],
+  "extends": [
+    "local>mitodl/.github:renovate-config"
+  ],
+  "vulnerabilityAlerts": {
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "description": "Phase A: routine minor, patch and pin updates wait for a person while owners get used to the new process. Remove this rule in phase B to bring back :automergeMinor from the shared preset. Security fixes still merge on their own, because vulnerabilityAlerts settings override package rules.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Lock file refreshes merge on their own once their checks pass, npm included. Keep this last: package rules apply after lockFileMaintenance settings, so the shared preset's npm rule would otherwise switch automerge off.",
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "automerge": true
+    }
+  ]
+}
